@@ -2,6 +2,8 @@
 
 El Mehdi Bahri, MSc Computer Science, Ulster University (London)
 
+**Live demo:** https://cross-project-defect-prediction.streamlit.app
+
 ## Folder map
 
 | Folder | Contents |
