@@ -1,0 +1,45 @@
+comparison,metric,method,against,method_mean,against_mean,wins,of,p_value,cliffs_delta,effect,verdict
+vs size baseline,AUC,Naive (LR),ManualDown,0.7321385186125713,0.73804965058892,8,20,0.8123550415039062,-0.045,negligible,no significant difference
+vs within-project,AUC,Naive (LR),WPDP (reference) (LR),0.7321385186125713,0.7082040174382302,9,20,0.8405336616716674,0.0725,negligible,no significant difference
+vs size baseline,MCC,Naive (LR),ManualDown,0.12408013826230169,0.13398895808913652,12,20,0.956329345703125,-0.115,negligible,no significant difference
+vs within-project,MCC,Naive (LR),WPDP (reference) (LR),0.12408013826230169,0.12198968037207683,9,20,0.7841262817382812,-0.045,negligible,no significant difference
+vs size baseline,Recall@20%,Naive (LR),ManualUp,0.48250571669020503,0.471019450108472,6,20,0.3428288397234035,0.045,negligible,no significant difference
+vs size baseline,AUC,Naive (RF),ManualDown,0.7395994117239761,0.73804965058892,13,20,0.5705966949462891,0.01,negligible,no significant difference
+vs within-project,AUC,Naive (RF),WPDP (reference) (RF),0.7395994117239761,0.6723477436760068,17,20,0.00365447998046875,0.27,small,better
+vs size baseline,MCC,Naive (RF),ManualDown,0.07744332284549674,0.13398895808913652,5,20,0.029575347900390625,-0.405,medium,worse
+vs within-project,MCC,Naive (RF),WPDP (reference) (RF),0.07744332284549674,0.08900096939701943,6,20,0.47239920501692023,-0.215,small,no significant difference
+vs size baseline,Recall@20%,Naive (RF),ManualUp,0.522378925922089,0.471019450108472,12,20,0.14873489227733297,0.1325,negligible,no significant difference
+vs size baseline,AUC,LogStd (LR),ManualDown,0.7655430012681179,0.73804965058892,18,20,9.5367431640625e-06,0.125,negligible,better
+vs within-project,AUC,LogStd (LR),WPDP (reference) (LR),0.7655430012681179,0.7082040174382302,15,20,0.005580902099609375,0.24,small,better
+vs size baseline,MCC,LogStd (LR),ManualDown,0.17217800380955967,0.13398895808913652,18,20,4.76837158203125e-05,0.215,small,better
+vs within-project,MCC,LogStd (LR),WPDP (reference) (LR),0.17217800380955967,0.12198968037207683,14,20,0.03623390197753906,0.24,small,better
+vs size baseline,Recall@20%,LogStd (LR),ManualUp,0.5011981821084444,0.471019450108472,8,20,0.020879263166351643,0.0925,negligible,better
+vs size baseline,AUC,LogStd (RF),ManualDown,0.7482719541902553,0.73804965058892,12,20,0.13272666931152344,0.045,negligible,no significant difference
+vs within-project,AUC,LogStd (RF),WPDP (reference) (RF),0.7482719541902553,0.6723477436760068,17,20,0.0023250579833984375,0.315,small,better
+vs size baseline,MCC,LogStd (RF),ManualDown,0.10174094936148441,0.13398895808913652,6,20,0.17685317993164062,-0.25,small,no significant difference
+vs within-project,MCC,LogStd (RF),WPDP (reference) (RF),0.10174094936148441,0.08900096939701943,9,20,0.8405336616716674,0.01,negligible,no significant difference
+vs size baseline,Recall@20%,LogStd (RF),ManualUp,0.529513038287299,0.471019450108472,11,20,0.027949816830443616,0.155,small,better
+vs size baseline,AUC,NNFilter (LR),ManualDown,0.7622819554586139,0.73804965058892,18,20,0.00365447998046875,0.105,negligible,better
+vs within-project,AUC,NNFilter (LR),WPDP (reference) (LR),0.7622819554586139,0.7082040174382302,15,20,0.006389617919921875,0.245,small,better
+vs size baseline,MCC,NNFilter (LR),ManualDown,0.16824390865443672,0.13398895808913652,17,20,0.0010166168212890625,0.23,small,better
+vs within-project,MCC,NNFilter (LR),WPDP (reference) (LR),0.16824390865443672,0.12198968037207683,14,20,0.058258056640625,0.245,small,no significant difference
+vs size baseline,Recall@20%,NNFilter (LR),ManualUp,0.4978218712758105,0.471019450108472,7,20,0.038151710173415135,0.0775,negligible,better
+vs size baseline,AUC,NNFilter (RF),ManualDown,0.7340730221091081,0.73804965058892,11,20,0.8408222198486328,-0.015,negligible,no significant difference
+vs within-project,AUC,NNFilter (RF),WPDP (reference) (RF),0.7340730221091081,0.6723477436760068,14,20,0.017181396484375,0.28,small,better
+vs size baseline,MCC,NNFilter (RF),ManualDown,0.08764480419493488,0.13398895808913652,6,20,0.03623390197753906,-0.315,small,worse
+vs within-project,MCC,NNFilter (RF),WPDP (reference) (RF),0.08764480419493488,0.08900096939701943,8,20,0.9358520318812181,0.04,negligible,no significant difference
+vs size baseline,Recall@20%,NNFilter (RF),ManualUp,0.5102775087165818,0.471019450108472,9,20,0.27753025059514513,0.075,negligible,no significant difference
+vs size baseline,AUC,ApacheJIT-trained (LR),ManualDown,0.7620256318221053,0.73804965058892,16,20,0.0014324188232421875,0.11,negligible,better
+vs within-project,AUC,ApacheJIT-trained (LR),WPDP (reference) (LR),0.7620256318221053,0.7082040174382302,15,20,0.012079238891601562,0.245,small,better
+vs size baseline,MCC,ApacheJIT-trained (LR),ManualDown,0.16445511235409696,0.13398895808913652,18,20,0.0004825592041015625,0.21,small,better
+vs within-project,MCC,ApacheJIT-trained (LR),WPDP (reference) (LR),0.16445511235409696,0.12198968037207683,13,20,0.05316925048828125,0.285,small,no significant difference
+vs size baseline,Recall@20%,ApacheJIT-trained (LR),ManualUp,0.4870876860702375,0.471019450108472,7,20,0.0499499764547464,0.055,negligible,better
+vs size baseline,AUC,ApacheJIT-trained (RF),ManualDown,0.7436234425769237,0.73804965058892,10,20,0.49800872802734375,0.02,negligible,no significant difference
+vs within-project,AUC,ApacheJIT-trained (RF),WPDP (reference) (RF),0.7436234425769237,0.6723477436760068,17,20,0.0014324188232421875,0.315,small,better
+vs size baseline,MCC,ApacheJIT-trained (RF),ManualDown,0.14872484516253784,0.13398895808913652,10,20,0.5958194732666016,0.03,negligible,no significant difference
+vs within-project,MCC,ApacheJIT-trained (RF),WPDP (reference) (RF),0.14872484516253784,0.08900096939701943,14,20,0.021484375,0.285,small,better
+vs size baseline,Recall@20%,ApacheJIT-trained (RF),ManualUp,0.5007325223519922,0.471019450108472,11,20,0.05462393825457164,0.095,negligible,no significant difference
+cross-dataset vs within-D4J CPDP,AUC,ApacheJIT-trained (LR),LogStd (LR),0.7620256318221053,0.7655430012681179,7,20,0.29542405582364173,-0.0175,negligible,no significant difference
+cross-dataset vs within-D4J CPDP,MCC,ApacheJIT-trained (LR),LogStd (LR),0.16445511235409696,0.17217800380955967,6,20,0.2942523956298828,-0.05,negligible,no significant difference
+cross-dataset vs within-D4J CPDP,AUC,ApacheJIT-trained (RF),LogStd (RF),0.7436234425769237,0.7482719541902553,10,20,0.9854354858398438,-0.015,negligible,no significant difference
+cross-dataset vs within-D4J CPDP,MCC,ApacheJIT-trained (RF),LogStd (RF),0.14872484516253784,0.10174094936148441,13,20,0.0758514404296875,0.205,small,no significant difference

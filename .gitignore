@@ -1,0 +1,7 @@
+# Datasets are large and come from public sources: see README and data/raw/README.md
+data/
+*.docx
+*.pptx
+presentations/
+__pycache__/
+.ipynb_checkpoints/
