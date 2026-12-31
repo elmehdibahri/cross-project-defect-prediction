@@ -30,6 +30,11 @@ El Mehdi Bahri, MSc Computer Science, Ulster University (London)
 | `app/` | Interactive Streamlit demo (see below) |
 | `results/step1` to `results/step5` | Result tables (CSV) and figures (PNG) |
 
+## Data in this repository
+
+- `data/processed/apachejit_with_code/` (209 MB, included): ApacheJIT with the commit message and code change of all 106,674 commits, built by `scripts/extract_diffs.py`.
+- `data/raw/` (not included, 260 MB): the original public datasets. Download links and file descriptions are in `data/raw/README.md`.
+
 Load the processed ApacheJIT data:
 
 ```python
