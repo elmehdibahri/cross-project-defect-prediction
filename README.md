@@ -1,39 +1,56 @@
 # MSc Dissertation: Cross-Project Software Defect Prediction
 
-El Mehdi Bahri, MSc Computer Science, Ulster University (London)
+El Mehdi Bahri (B01059379), MSc Computer Science, Ulster University (London) · COM748 Masters Project 2026–27
 
-**Live demo:** https://cross-project-defect-prediction.streamlit.app
+**Live demo:** https://cross-project-defect-prediction.streamlit.app (it may take a minute to wake up)
 
-## Folder map
+This repository holds the code, data, notebooks and results behind the dissertation *Cross-Project Software Defect Prediction at Commit Level: Normalised Change Metrics Versus Semantic Features and Domain Adaptation*.
 
-| Folder | Contents |
+## What the project found
+
+New projects have no defect history, so a defect model has to be trained on other projects. Under a time-aware leave-one-project-out protocol:
+
+| Question | Answer |
 |---|---|
-| `Literature Review ... .docx` | Literature review draft |
-| `data/raw/1_NASA_PROMISE` | Cleaned NASA MDP (D', D''), raw NASA, PROMISE CK metrics |
-| `data/raw/2_ApacheJIT` | ApacheJIT commits, labels, 14 Kamei change metrics, official splits |
-| `data/raw/3_JIT-Defects4J` | JIT-Defects4J (manually checked labels, code diffs) |
-| `data/raw/_zips` | Original downloads (backup) |
-| `data/processed/apachejit_with_code` | ApacheJIT + commit messages + code changes for all 106,674 commits (14 parquet parts; load the folder) |
-| `scripts/extract_diffs.py` | Script that pulled the code changes from GitHub |
-| `src/cpdp.py` | Step 1 methods: baselines, Naive, LogStd, NN-filter, TCA+, metrics, statistics |
-| `src/jit_cpdp.py` | Step 2: time-aware leave-one-project-out on ApacheJIT (expert metrics) |
-| `src/semantic.py` | Step 3: CodeBERT input text, expert vs semantic vs fused experiment |
-| `src/explain.py` | Step 4a: SHAP consistency of risk factors across projects |
-| `src/validate.py` | Step 5: JIT-Defects4J loading, cross-dataset validation |
-| `notebooks/01_cpdp_baseline_nasa_promise.ipynb` | Step 1 experiment and findings |
-| `notebooks/02_jit_cpdp_apachejit_metrics.ipynb` | Step 2 experiment and findings |
-| `notebooks/03a_codebert_embeddings_COLAB.ipynb` | Step 3a: compute CodeBERT embeddings on Google Colab (GPU) |
-| `notebooks/03b_semantic_features_analysis.ipynb` | Step 3b: expert vs CodeBERT vs fused, run locally |
-| `notebooks/04_domain_adaptation_and_shap.ipynb` | Step 4: SHAP (RQ4) and domain-adversarial training (RQ3) |
-| `notebooks/05_validation_jit_defects4j.ipynb` | Step 5: validation on hand-checked labels |
-| `scripts/colab/` | The exact scripts run on Google Colab for Steps 3 and 4b |
-| `app/` | Interactive Streamlit demo (see below) |
-| `results/step1` to `results/step5` | Result tables (CSV) and figures (PNG) |
+| RQ1: Do classic CPDP methods beat a size baseline at file level (NASA, PROMISE)? | No. None beat ranking by size on AUC; TCA+ was significantly worse. |
+| Commit level (ApacheJIT, 13 projects) | A log-standardised Random Forest trained on other projects reached AUC 0.830, above within-project training (0.811, p = 0.005). |
+| RQ2: Do frozen CodeBERT features help? | No. Alone 0.69; fused with expert metrics, no significant change. |
+| RQ3: Does domain-adversarial training (DANN) help? | No significant gain on any feature set. |
+| RQ4: Are the risk factors stable across projects (SHAP)? | Yes (mean Spearman ρ = 0.978), led by lines added, fix status and files changed. |
+| Validation on hand-checked labels (JIT-Defects4J, 20 projects) | Same ordering (0.766 vs 0.708); an ApacheJIT-only model reached 0.762. |
+
+## Quick start
+
+```bash
+git clone https://github.com/elmehdibahri/cross-project-defect-prediction
+cd cross-project-defect-prediction
+pip install -r requirements.txt
+python scripts/setup_data.py        # unpacks the three original datasets into data/raw/
+jupyter notebook notebooks/         # open any notebook and run all cells
+```
+
+Every notebook loads the saved results in `results/` by default, so it runs in seconds and shows the tables and figures used in the report. Set `RUN_EXPERIMENTS = True` (`RUN_SHAP = True` in notebook 04) at the top of a notebook to recompute from the data.
+
+## Reproducing each step
+
+| Step | Research question | Notebook | Command-line alternative | Runs on |
+|---|---|---|---|---|
+| 1 | RQ1: classic CPDP vs baselines (NASA, PROMISE) | `01_cpdp_baseline_nasa_promise.ipynb` | `python scripts/run_step1.py data/raw/1_NASA_PROMISE results/step1` | Laptop, 30–60 min |
+| 2 | Commit-level CPDP, expert metrics (ApacheJIT) | `02_jit_cpdp_apachejit_metrics.ipynb` | `python scripts/run_step2.py data/processed/apachejit_with_code results/step2` | Laptop |
+| 3a | CodeBERT embeddings | `03a_codebert_embeddings_COLAB.ipynb` | – | Google Colab T4 GPU, about 13 min |
+| 3b | RQ2: expert vs semantic vs fused | `03b_semantic_features_analysis.ipynb` | `scripts/colab/step3_semantic_models.py` | Laptop or Colab |
+| 4 | RQ4: SHAP; RQ3: DANN | `04_domain_adaptation_and_shap.ipynb` | `python scripts/run_step4a.py data/processed/apachejit_with_code results/step4`; DANN: `scripts/colab/step4_dann.py` | Laptop (SHAP), Colab (DANN) |
+| 5 | Validation on JIT-Defects4J | `05_validation_jit_defects4j.ipynb` | `python scripts/run_step5.py data/processed/apachejit_with_code data/raw/3_JIT-Defects4J results/step5` | Laptop |
+
+Random seeds are fixed in the code. Result tables (CSV) and figures (PNG) for every step are in `results/step1` to `results/step5`.
 
 ## Data in this repository
 
-- `data/processed/apachejit_with_code/` (209 MB, included): ApacheJIT with the commit message and code change of all 106,674 commits, built by `scripts/extract_diffs.py`.
-- `data/raw/` (not included, 260 MB): the original public datasets. Download links and file descriptions are in `data/raw/README.md`.
+| Path | Contents | Size |
+|---|---|---|
+| `data/raw/_zips/` | The three original public datasets, exactly as downloaded (NASA/PROMISE, ApacheJIT, JIT-Defects4J). Unpack with `python scripts/setup_data.py`. | 48 MB |
+| `data/raw/README.md` | What each file is, how to load it, and the original source of each dataset | – |
+| `data/processed/apachejit_with_code/` | ApacheJIT with the commit message and code change of all 106,674 commits (14 parquet parts), built by `scripts/extract_diffs.py` | 209 MB |
 
 Load the processed ApacheJIT data:
 
@@ -42,37 +59,40 @@ import pandas as pd, glob
 df = pd.concat(pd.read_parquet(f) for f in sorted(glob.glob("data/processed/apachejit_with_code/part-*.parquet")))
 ```
 
-## Plan
+**Not included:** the CodeBERT embeddings (106,674 × 768, about 160 MB) are larger than GitHub's 100 MB file limit. They are only needed to recompute Step 3. Regenerate them with `notebooks/03a_codebert_embeddings_COLAB.ipynb` (about 13 minutes on a free Colab T4 GPU) and place `codebert_mean.npy` and `commit_ids.csv` in `data/processed/codebert_embeddings/`. All Step 3 outputs are already in `results/step3`.
 
-| Step | Research question | Data | Status |
-|---|---|---|---|
-| 1 | RQ1: classic CPDP methods versus simple baselines | NASA, PROMISE | Done |
-| 2 | Expert-metric CPDP at commit level (time-aware leave-one-project-out) | ApacheJIT | Done |
-| 3 | RQ2: CodeBERT semantic features, alone and fused with metrics | ApacheJIT + code | Done (negative result) |
-| 4 | RQ3/RQ4: domain adaptation; SHAP consistency across projects | ApacheJIT + code | Done |
-| 5 | Validation on manually checked labels | JIT-Defects4J | Done |
-| + | Interactive demo app | ApacheJIT | Done |
-| 6 | Write-up | | |
+### Data note: Hadoop labels in ApacheJIT
 
-## Running Step 1
+All commits labelled `apache/hadoop` are clean; all bug-inducing Hadoop commits are labelled `apache/hadoop-hdfs` or `apache/hadoop-mapreduce`. From Step 2 on, the three are merged into one project, `hadoop` (16,192 commits, 18.9% bug-inducing). See `src/jit_cpdp.py`.
 
-Requirements (Anaconda already has most of them): `pip install pandas numpy scipy scikit-learn matplotlib pyarrow`
+## Folder map
 
-Open `notebooks/01_cpdp_baseline_nasa_promise.ipynb` and run all cells. By default it loads the saved results in `results/step1`. Set `RUN_EXPERIMENTS = True` to recompute everything (about 30–60 minutes on a laptop).
-
-## Data note: Hadoop labels in ApacheJIT
-
-All commits labelled `apache/hadoop` are clean; all bug-inducing Hadoop commits are labelled `apache/hadoop-hdfs` or `apache/hadoop-mapreduce`. From Step 2 on, the three are merged into one project, `hadoop` (16,192 commits, 18.9% buggy). See `src/jit_cpdp.py`.
-
-## CodeBERT embeddings
-
-Computed on Google Colab (T4 GPU, about 13 minutes) on 29 November 2026 and stored in Google Drive at `MyDrive/dissertation/codebert_embeddings/` (`codebert_mean.npy`, 106,674 × 768, float16; `commit_ids.csv`). Download them into `data/processed/codebert_embeddings/` only if you want to recompute Step 3 locally.
+| Path | Contents |
+|---|---|
+| `src/cpdp.py` | Step 1 methods: baselines, Naive, LogStd, NN filter, TCA+, metrics, statistics |
+| `src/jit_cpdp.py` | Step 2: time-aware leave-one-project-out on ApacheJIT (expert metrics) |
+| `src/semantic.py` | Step 3: CodeBERT input text; expert vs semantic vs fused |
+| `src/explain.py` | Step 4a: SHAP consistency of risk factors across projects |
+| `src/validate.py` | Step 5: JIT-Defects4J loading and cross-dataset validation |
+| `scripts/` | Command-line runners, data setup, diff extraction, app asset builder |
+| `scripts/colab/` | The exact scripts run on Google Colab for Steps 3 and 4b |
+| `notebooks/` | One notebook per step, with the findings written up in each |
+| `results/` | All result tables and figures |
+| `app/` | Interactive Streamlit demo |
 
 ## Demo app
 
-```
+```bash
 pip install -r app/requirements.txt
 streamlit run app/streamlit_app.py
 ```
 
-It opens in your browser. Pages: **Commit risk checker** (pick a real commit, see its risk score, a SHAP explanation and a what-if panel), **Results explorer** (Steps 1–5) and **About**. The models in `app/assets/` are rebuilt with `python scripts/build_app_assets.py`. To put it online for free, push the folder to GitHub and deploy `app/streamlit_app.py` on Streamlit Community Cloud.
+Pages: **Commit risk checker** (pick a real commit, see its risk score, a SHAP explanation and a what-if panel), **Results explorer** (Steps 1–5) and **About**. The models in `app/assets/` are rebuilt with `python scripts/build_app_assets.py`. Risk scores describe code changes, not people, and are meant only to help prioritise review.
+
+## Data sources
+
+- NASA MDP (cleaned D′/D″) and PROMISE: M. Shepperd et al., IEEE TSE 2013; M. Jureczko and L. Madeyski, PROMISE 2010 (github.com/klainfo/NASADefectDataset, github.com/klainfo/DefectData)
+- ApacheJIT: H. Keshavarz and M. Nagappan, MSR 2022 (github.com/hosseinkshvrz/apachejit)
+- JIT-Defects4J: C. Ni et al., ESEC/FSE 2022 (github.com/jacknichao/JIT-Fine)
+
+All datasets are public research data and remain under their original authors' terms; please cite the original papers if you reuse them.

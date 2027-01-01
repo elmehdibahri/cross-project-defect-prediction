@@ -1,9 +1,11 @@
-# Raw datasets come from public sources (see data/raw/README.md); the processed ApacheJIT + code data is included
+# Raw datasets are included as the three original zips in data/raw/_zips (unpack with scripts/setup_data.py);
+# the processed ApacheJIT + code data is included
 data/*
 !data/processed/
 !data/raw/
 data/raw/*
 !data/raw/README.md
+!data/raw/_zips/
 *.docx
 *.pptx
 presentations/

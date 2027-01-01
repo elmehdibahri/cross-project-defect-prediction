@@ -1,0 +1,15 @@
+# Experiments (Steps 1, 2, 3b, 4a, 5) run on a laptop CPU with Python 3.10+
+pandas
+numpy
+scipy
+scikit-learn
+pyarrow
+matplotlib
+shap
+jupyter
+
+# Steps 3a and 4b were run on Google Colab (GPU); install these only to rerun them
+torch
+transformers
+
+# Demo app: see app/requirements.txt (pins scikit-learn to match the saved models)
